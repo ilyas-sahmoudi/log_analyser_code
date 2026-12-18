@@ -43,6 +43,10 @@ Le projet est développé en Python avec des modules simples de la bibliothèque
 - `pathlib` pour gérer les fichiers et les dossiers,
 - `urllib` pour la géolocalisation (sans package externe).
 
+## Données
+
+Les fichiers de logs du dossier `data/` sont un jeu de données fourni par notre professeur dans le cadre d'un cours à l'ESISA. Ils sont publiés ici avec son accord, pour pouvoir tester le projet.
+
 ## Lancement
 
 1. Assurez-vous d'avoir un dossier `data` à la racine du projet contenant un fichier `auth.log`.
