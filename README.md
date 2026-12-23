@@ -1,56 +1,57 @@
-﻿# Log Analyser
+# Log Analyser
 
-## Description du projet
+## About the project
 
-Ce projet permet d’analyser les fichiers de logs SSH pour repérer les tentatives de connexion sur un serveur. Il lit les fichiers `auth.log`, extrait les informations importantes et affiche un petit tableau de bord avec les résultats clés.
+This project analyzes SSH log files to spot login attempts on a server. It reads `auth.log` files, pulls out the important information and shows a small dashboard with the key results.
 
-L’objectif est de savoir :
-- combien de connexions ont échoué,
-- d’où viennent les attaques,
-- quels utilisateurs ont été ciblés,
-- et dans quel pays les tentatives viennent le plus souvent.
+The goal is to find out:
+- how many logins failed,
+- where the attacks come from,
+- which users were targeted,
+- and which countries the attempts come from most often.
 
-## Architecture du projet
+## Project structure
 
-Le projet est divisé en 3 étapes (pipeline) :
-1. **Ingestion** (`ingestion/raw.py`) : lit les fichiers de logs (y compris les `.gz`).
-2. **Process** (`process/`) : extrait les événements (échecs, succès), géolocalise les IP et calcule les statistiques.
-3. **Serving** (`serving/dashboard.py`) : affiche le tableau de bord dans le terminal et le sauvegarde.
+The project is split into 3 steps (a pipeline):
+1. **Ingestion** (`ingestion/raw.py`): reads the log files (including `.gz` files).
+2. **Process** (`process/`): extracts the events (failures, successes), finds the location of each IP and computes the statistics.
+3. **Serving** (`serving/dashboard.py`): shows the dashboard in the terminal and saves it.
 
-## Ce que fait le programme
+## What the program does
 
-Le programme :
-- lit les fichiers de logs,
-- détecte les échecs et les succès de connexion,
-- repère les identifiants invalides,
-- récupère le pays à partir de l’adresse IP,
-- compte les résultats par pays et par utilisateur,
-- affiche les statistiques dans le terminal.
+The program:
+- reads the log files,
+- detects failed and successful logins,
+- spots invalid usernames,
+- finds the country of each IP address,
+- counts the results by country and by user,
+- shows the statistics in the terminal.
 
-## Exemple de résultat
+## Example output
 
-Le tableau de bord montre par exemple :
-- le nombre de tentatives échouées par pays,
-- le nombre de connexions réussies par utilisateur,
-- le nombre d’échecs avec `invalid user`.
+For example, the dashboard shows:
+- the number of failed attempts by country,
+- the number of successful logins by user,
+- the number of failures with `invalid user`.
 
-## Technologies utilisées
+## Technologies
 
-Le projet est développé en Python avec des modules simples de la bibliothèque standard, notamment :
-- `re` pour analyser les lignes de logs,
-- `logging` pour afficher les messages d’information et d’erreur,
-- `gzip` pour lire les fichiers compressés,
-- `pathlib` pour gérer les fichiers et les dossiers,
-- `urllib` pour la géolocalisation (sans package externe).
+The project is written in Python with simple modules from the standard library, mainly:
+- `re` to parse the log lines,
+- `logging` to show info and error messages,
+- `gzip` to read compressed files,
+- `pathlib` to handle files and folders,
+- `urllib` for geolocation (no external package).
 
-## Données
+## Data
 
-Les fichiers de logs du dossier `data/` sont un jeu de données fourni par notre professeur dans le cadre d'un cours à l'ESISA. Ils sont publiés ici avec son accord, pour pouvoir tester le projet.
+The log files in the `data/` folder are a dataset provided by our professor for a course at ESISA. They are published here with his permission, so the project can be tested.
 
-## Lancement
+## How to run it
 
-1. Assurez-vous d'avoir un dossier `data` à la racine du projet contenant un fichier `auth.log`.
-2. Pour lancer le projet :
+1. Make sure there is a `data` folder at the root of the project with an `auth.log` file in it.
+2. Run the project:
 
 ```bash
 python main.py
+```
